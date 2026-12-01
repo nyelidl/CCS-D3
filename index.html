@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TTKT6BJ9"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -16,7 +15,7 @@
 <body>
 <x-dc>
 <helmet>
-<meta name="description" content="CCS-D³ Bridge 2027 × QiLS — Predictive Molecular Science Forum. March 4–6, 2027, Center for Computational Sciences, University of Tsukuba, Japan.">
+<meta name="description" content="CCS-D³ Bridge 2027 × QiLS — Predictive Molecular Science Forum and Winter School. March 4–6, 2027, Center for Computational Sciences, University of Tsukuba, Japan. Free registration.">
 <title>CCS-D³ Bridge 2027 × QiLS — Predictive Molecular Science Forum</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +49,7 @@ img{max-width:100%;display:block}
       </sc-for>
     </ul>
     <div style="display:flex;align-items:center;gap:8px;margin-left:{{ toolsMargin }}">
+      <a href="winter-school.html" style="display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:linear-gradient(90deg,#18DDF2,#6B35E8,#F2299B);color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;letter-spacing:.12em;white-space:nowrap" style-hover="color:#fff;filter:brightness(1.08)">WINTER SCHOOL <span aria-hidden="true">→</span></a>
       <button type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s" style-hover="border-color:var(--accent)">
         <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"></path></svg>
@@ -68,7 +68,7 @@ img{max-width:100%;display:block}
   <sc-if value="{{ showMobileMenu }}" hint-placeholder-val="{{ false }}">
     <div style="border-top:1px solid var(--line);background:var(--bg);padding:8px clamp(20px,4vw,48px) 24px;max-height:calc(100vh - 70px);overflow:auto">
       <ul style="list-style:none;margin:0;padding:0;display:grid">
-        <sc-for list="{{ navItemsMobile }}" as="n" hint-placeholder-count="10">
+        <sc-for list="{{ navItemsMobile }}" as="n" hint-placeholder-count="11">
           <li style="border-bottom:1px solid var(--line)"><a href="{{ n.href }}" onClick="{{ closeMenu }}" style="display:flex;justify-content:space-between;align-items:center;min-height:52px;font-family:Archivo,sans-serif;font-weight:700;font-size:20px;color:var(--ink)">{{ n.label }}<span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink2)">{{ n.num }}</span></a></li>
         </sc-for>
       </ul>
@@ -92,6 +92,7 @@ img{max-width:100%;display:block}
       <dl style="margin:0;display:flex;flex-wrap:wrap;gap:12px 40px;padding-top:20px;border-top:1px solid var(--line)">
         <div><dt style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-bottom:4px">DATES</dt><dd style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:20px">March 4–6, 2027</dd></div>
         <div><dt style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-bottom:4px">VENUE</dt><dd style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:20px">CCS | University of Tsukuba, Japan</dd></div>
+        <div><dt style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-bottom:4px">REGISTRATION</dt><dd style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:20px;color:#F2299B">FREE</dd></div>
       </dl>
       <div style="display:flex;flex-wrap:wrap;gap:12px">
         <sc-if value="{{ regLive }}" hint-placeholder-val="{{ true }}"><a href="https://forms.gle/txqceo1xTGWPHUbp6" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;letter-spacing:.14em;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-2px);box-shadow:0 10px 30px rgba(242,41,155,.3);color:var(--bg)">REGISTER <span style="padding:5px 9px;border-radius:999px;background:linear-gradient(90deg,#F2299B,#6B35E8);color:#fff;font-size:10.5px;letter-spacing:.1em">FREE</span> <span aria-hidden="true">→</span></a></sc-if><sc-if value="{{ regOff }}" hint-placeholder-val="{{ false }}"><span aria-disabled="true" style="display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 10px 0 28px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink2);font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;letter-spacing:.14em;cursor:not-allowed;opacity:.75">REGISTER <span style="padding:6px 10px;border-radius:999px;border:1px solid var(--line);font-size:10.5px;letter-spacing:.1em;color:var(--ink2)">CLOSED</span></span></sc-if>
@@ -133,6 +134,34 @@ img{max-width:100%;display:block}
     </div>
   </div>
   <div aria-hidden="true" style="max-width:1400px;margin:0 auto;overflow:hidden"><div data-drift="wave" style="width:108%;margin-left:-4%"><img src="assets/wave-divider-seigaiha.png" alt="" style="width:100%;height:auto;filter:var(--img)"></div></div>
+</section>
+
+<section id="programs" data-screen-label="01b Two Programs" style="background:var(--bg)">
+  <div style="max-width:1400px;margin:0 auto;padding:clamp(48px,6vw,88px) clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:28px">
+    <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.16em;color:var(--ink2)">TWO SCIENTIFIC PROGRAMS · CCS-D³ BRIDGE 2027</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
+      <a href="winter-school.html" data-reveal="" style="position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;min-height:340px;padding:clamp(28px,3vw,44px);border-radius:24px;background:#0B1434;color:#fff;border:1px solid var(--cardline);transition:transform .25s" style-hover="transform:translateY(-4px);color:#fff">
+        <span style="position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#18DDF2,#6B35E8)"></span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.18em;color:#18DDF2">01 — WINTER SCHOOL</span>
+        <h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:850;font-size:clamp(34px,3.6vw,54px);letter-spacing:-.03em;line-height:.98;text-wrap:balance">Hands-on Scientific Training</h2>
+        <p style="margin:0;font-size:clamp(18px,1.6vw,22px);color:#C8CDE6;flex:1">Learn by doing.</p>
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.14em">EXPLORE WINTER SCHOOL →</span>
+      </a>
+      <a href="#about" data-reveal="" style="position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;min-height:340px;padding:clamp(28px,3vw,44px);border-radius:24px;background:#0B1434;color:#fff;border:1px solid var(--cardline);transition:transform .25s" style-hover="transform:translateY(-4px);color:#fff">
+        <span style="position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#6B35E8,#F2299B)"></span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.18em;color:#F26AA2">02 — PREDICTIVE MOLECULAR SCIENCE FORUM</span>
+        <h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:850;font-size:clamp(34px,3.6vw,54px);letter-spacing:-.03em;line-height:.98;text-wrap:balance">Multidisciplinary Scientific Exchange</h2>
+        <p style="margin:0;font-size:clamp(18px,1.6vw,22px);color:#C8CDE6;flex:1">Discover through discussion.</p>
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.14em">EXPLORE THE FORUM →</span>
+      </a>
+    </div>
+    <ol aria-label="Program flow" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
+      <li style="display:flex;flex-direction:column;gap:6px;padding:16px 0 0;border-top:3px solid #18DDF2"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--ink)">WINTER SCHOOL</span><span style="font-size:15px;color:var(--ink2)">Learn by doing.</span></li>
+      <li style="display:flex;flex-direction:column;gap:6px;padding:16px 0 0;border-top:3px solid #F2299B"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--ink)">→ 7+11 RESEARCH PITCH</span><span style="font-size:15px;color:var(--ink2)">Challenge your ideas.</span></li>
+      <li style="display:flex;flex-direction:column;gap:6px;padding:16px 0 0;border-top:3px solid #6B35E8"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--ink)">→ PREDICTIVE MOLECULAR SCIENCE FORUM</span><span style="font-size:15px;color:var(--ink2)">Discover through discussion.</span></li>
+      <li style="display:flex;flex-direction:column;gap:6px;padding:16px 0 0;border-top:3px solid #F26AA2"><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--ink)">→ NEXT RESEARCH DESIGN</span><span style="font-size:15px;color:var(--ink2)">Create future research directions.</span></li>
+    </ol>
+  </div>
 </section>
 
 <!-- 02 ABOUT -->
@@ -350,6 +379,7 @@ img{max-width:100%;display:block}
         <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:#C8CDE6">AWARD</span><span style="font-family:Archivo,sans-serif;font-weight:800;font-size:19px">7+11 Research Pitch Award</span></span>
       </div>
     </div>
+    <a href="winter-school.html#pitch" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;border:1.5px solid #18DDF2;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.12em;color:#18DDF2" style-hover="color:#fff;background:rgba(24,221,242,.12)">MANDATORY FOR ALL WINTER SCHOOL PARTICIPANTS →</a>
   </div>
 </section>
 
@@ -688,7 +718,7 @@ class Component extends DCLogic {
     const isDark = theme === 'dark';
     const nav = [['Home','#home'],['About','#about'],['D³ Themes','#themes'],['Program','#program'],['7+11','#pitch'],['Poster','#poster'],['Speakers','#speakers'],['Registration','#registration'],['Access','#access']];
     const navItems = nav.map(([label, href]) => ({ label, href }));
-    const navItemsMobile = [...nav, ['Contact', '#contact']].map(([label, href], i) => ({ label, href, num: String(i + 1).padStart(2, '0') }));
+    const navItemsMobile = [['Winter School', 'winter-school.html'], ...nav, ['Contact', '#contact']].map(([label, href], i) => ({ label, href, num: String(i + 1).padStart(2, '0') }));
     const C = { m: '#F2299B', v: '#6B35E8', b: '#176BFF', c: '#18DDF2', p: '#F26AA2' };
     return {
       navBg: scrolled || menuOpen ? 'var(--navbg)' : 'transparent',
@@ -744,6 +774,7 @@ class Component extends DCLogic {
       joiners: ['JST Sakura Science Participants','QiLS Researchers','University of Tsukuba Students','Graduate Students','Young Researchers','External Researchers','Experimental Scientists','Computational Scientists','Data / AI Researchers','Industry / Research Collaborators'].map((label, i) => ({ label, color: [C.m, C.v, C.b, C.c][i % 4] })),
       regCards: [
         { title: 'General Participant', body: 'No registration fee. Attend the forum: talks, 7+11 discussions, D³ Flash and poster sessions.', key: 'Registration', cta: 'REGISTER', href: 'https://forms.gle/txqceo1xTGWPHUbp6', color: C.b, day: '31', month: 'December', year: '2026' },
+        { title: 'Winter School', body: 'Project-Based Scientific Training. Anyone Can Dock! · Track A · Track B · Integrated Track. Includes mandatory participation in the 7+11 Research Pitch.', key: 'Registration', cta: 'APPLY FOR WINTER SCHOOL', href: 'https://forms.gle/txqceo1xTGWPHUbp6', color: C.c, day: '31', month: 'December', year: '2026' },
         { title: 'Abstract Submission', body: 'Submit your research abstract for the forum program.', key: 'Abstract Submission', cta: 'SUBMIT ABSTRACT', href: 'https://forms.gle/cstJj81owSbWs6DV9', color: C.v, day: '15', month: 'January', year: '2027' },
         { title: 'Poster Submission', body: 'Present a poster, with a 3-minute D³ Flash introduction on stage.', key: 'Poster Submission', cta: 'SUBMIT POSTER', href: 'https://forms.gle/NNfYRr1a5zFwvhPSA', color: C.m, day: '15', month: 'February', year: '2027' }
       ].map(r => { const open = !!live[r.key]; return { ...r, open, closed: !open, status: open ? 'OPEN' : 'CLOSED', statusColor: open ? '#18DDF2' : '#9EA6CC' }; }),
