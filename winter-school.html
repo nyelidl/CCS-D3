@@ -67,7 +67,7 @@ img{max-width:100%;display:block}
       <p style="margin:0;display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--ink)"><span style="width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,#18DDF2,#6B35E8,#F2299B);flex-shrink:0"></span>CCS-D³ WINTER SCHOOL — 2027</p>
       <h1 style="margin:0;font-family:Archivo,sans-serif;font-weight:850;font-size:clamp(44px,6.6vw,100px);line-height:.94;letter-spacing:-.035em;color:var(--ink);text-wrap:balance">From Molecular Prediction<br>to Research Design.</h1>
       <p style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(19px,1.7vw,24px);line-height:1.35;letter-spacing:-.01em;color:var(--ink);max-width:36ch;text-wrap:pretty">Bring your research question. Explore computational approaches. Challenge your ideas. Design what comes next.</p>
-      <p style="margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:var(--ink2);max-width:52ch;text-wrap:pretty">The CCS-D³ Bridge Winter School is a project-based training program connecting molecular predictions, simulations, scientific interpretation, and future research design.</p>
+      <p style="margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:var(--ink2);max-width:52ch;text-wrap:pretty">The CCS-D³ Winter School is a project-based training program connecting molecular predictions, simulations, scientific interpretation, and future research design.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px">
         <a href="https://forms.gle/txqceo1xTGWPHUbp6" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;letter-spacing:.14em" style-hover="color:var(--bg);box-shadow:0 10px 30px rgba(107,53,232,.3)">APPLY FOR WINTER SCHOOL <span aria-hidden="true">→</span></a>
         <a href="#tracks" style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;letter-spacing:.14em" style-hover="background:var(--line);color:var(--ink)">RESEARCH TRACKS</a>
@@ -121,7 +121,7 @@ img{max-width:100%;display:block}
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
           <sc-for list="{{ core.items }}" as="it" hint-placeholder-count="5"><li style="display:flex;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(255,255,255,.14);font-size:17px"><span style="width:8px;height:8px;border-radius:999px;background:#18DDF2;flex-shrink:0;transform:translateY(-2px)"></span>{{ it }}</li></sc-for>
         </ul>
-        <img src="assets/logo-anyone-can-dock.png" alt="Anyone Can Dock! logo" style="width:88px;height:88px;object-fit:contain;border-radius:22%;align-self:flex-end">
+        <img src="assets/logo-anyone-can-dock.png" alt="Anyone Can Dock! logo" style="width:88px;height:88px;object-fit:contain;border-radius:22%;align-self:flex-start">
       </div>
     </article>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
@@ -135,7 +135,7 @@ img{max-width:100%;display:block}
           <ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column">
             <sc-for list="{{ t.items }}" as="it" hint-placeholder-count="4"><li style="display:flex;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:15.5px"><span style="width:7px;height:7px;border-radius:999px;background:{{ t.color }};flex-shrink:0;transform:translateY(-2px)"></span>{{ it }}</li></sc-for>
           </ul>
-          <span style="display:flex;justify-content:flex-end;gap:10px;margin-top:auto;padding-top:12px"><sc-for list="{{ t.logos }}" as="lg" hint-placeholder-count="1"><img src="{{ lg.src }}" alt="{{ lg.alt }}" style="width:72px;height:72px;object-fit:contain;border-radius:22%"></sc-for></span>
+          <span style="display:flex;justify-content:flex-start;gap:10px;margin-top:auto;padding-top:12px"><sc-for list="{{ t.logos }}" as="lg" hint-placeholder-count="1"><img src="{{ lg.src }}" alt="{{ lg.alt }}" style="width:72px;height:72px;object-fit:contain;border-radius:22%"></sc-for></span>
         </article>
       </sc-for>
     </div>
