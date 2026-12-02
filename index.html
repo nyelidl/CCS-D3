@@ -15,7 +15,7 @@
 <body>
 <x-dc>
 <helmet>
-<meta name="description" content="CCS-D³ Bridge 2027 × QiLS — Predictive Molecular Science Forum and Winter School. March 4–6, 2027, Center for Computational Sciences, University of Tsukuba, Japan. Free registration.">
+<meta name="description" content="CCS-D³ Bridge 2027 × QiLS — Predictive Molecular Science Forum and Winter School. January 21–23, 2027, Center for Computational Sciences, University of Tsukuba, Japan. Free registration.">
 <title>CCS-D³ Bridge 2027 × QiLS — Predictive Molecular Science Forum</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,7 +90,9 @@ img{max-width:100%;display:block}
         <p style="margin:0;font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:34ch">Predict. Discuss. Discover What Comes Next.</p>
       </div>
       <dl style="margin:0;display:flex;flex-wrap:wrap;gap:12px 40px;padding-top:20px;border-top:1px solid var(--line)">
-        <div><dt style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-bottom:4px">DATES</dt><dd style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:20px">March 4–6, 2027</dd></div>
+        <div><dt style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-bottom:4px">DATES</dt><dd style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:20px">Jan 21–23, 2027</dd></div>
+        <div><dt style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-bottom:4px">SCIENTIFIC PROGRAM</dt><dd style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:20px">Jan 22–23, 2027</dd></div>
+        <div><dt style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-bottom:4px">PRE-EVENT REGISTRATION</dt><dd style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:20px">Jan 21, 2027, 16:00–17:00</dd></div>
         <div><dt style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-bottom:4px">VENUE</dt><dd style="margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:20px">CCS | University of Tsukuba, Japan</dd></div>
         <div><dt style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-bottom:4px">REGISTRATION</dt><dd style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:20px;color:#F2299B">FREE</dd></div>
       </dl>
@@ -604,7 +606,7 @@ img{max-width:100%;display:block}
       <span style="font-size:17px;color:#C8CDE6">Predict. Discuss. Discover What Comes Next.</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;letter-spacing:.08em;justify-self:end;text-align:right">
-      <span>March 4–6, 2027</span>
+      <span>Jan 21–23, 2027</span>
       <span style="color:#C8CDE6">University of Tsukuba, Japan</span>
       <a href="#contact" style="color:#18DDF2;margin-top:8px">Contact →</a>
     </div>
@@ -750,11 +752,11 @@ class Component extends DCLogic {
       ],
       areas: [['DATA',C.b],['MOLECULAR SCIENCE',C.v],['QUANTUM',C.c],['BIOLOGY',C.p],['AI',C.m],['EXPERIMENT','#FFFFFF']].map(([label, color]) => ({ label, color })),
       days: [
-        { day: 'DAY 00', date: 'MARCH 4', title: 'ARRIVE & CONNECT', question: 'Who is here — and what are they working on?',
+        { day: 'DAY 00', date: 'JANUARY 21', title: 'ARRIVE & CONNECT', question: 'Who is here — and what are they working on?',
           blocks: [{ label: '16:00–17:00 — Registration & Welcome', items: ['Registration','Welcome desk','Badge / program collection','Informal participant check-in','Initial networking'] }] },
-        { day: 'DAY 01', date: 'MARCH 5', title: 'PREDICT & CONNECT', question: 'What are we working on — and who should we talk to?',
+        { day: 'DAY 01', date: 'JANUARY 22', title: 'PREDICT & CONNECT', question: 'What are we working on — and who should we talk to?',
           blocks: [{ label: 'Morning', items: ['Featured Speaker 01','Research Mentor Talks'] }, { label: 'Afternoon', items: ['Research Mentor Talks','D³ Flash — 3-minute poster introductions','Poster Session & Open Networking'] }, { label: 'Evening', items: ['Networking Party / Research Exchange'] }] },
-        { day: 'DAY 02', date: 'MARCH 6', title: 'DISCUSS & DESIGN', question: 'What should we do next — and who should we do it with?',
+        { day: 'DAY 02', date: 'JANUARY 23', title: 'DISCUSS & DESIGN', question: 'What should we do next — and who should we do it with?',
           blocks: [{ label: 'Morning', items: ['Featured Speaker 02', { label: '7+11 Research Pitch', sub: [{ n: '7', label: 'PITCH', color: '#F26AA2' }, { n: '11', label: 'DISCUSS', color: '#18DDF2' }] }] }, { label: 'Afternoon', items: ['Research Mentor Talks','Cross-disciplinary Discussion','Next Calculation / Next Experiment','Awards','Closing'] }] }
       ].map(d => ({ ...d, blocks: d.blocks.map(b => ({ ...b, items: b.items.map(it => typeof it === 'string' ? { label: it, hasSub: false, sub: [] } : { ...it, hasSub: true }) })) })),
       formats: [
@@ -775,8 +777,8 @@ class Component extends DCLogic {
       regCards: [
         { title: 'General Participant', body: 'No registration fee. Attend the forum: talks, 7+11 discussions, D³ Flash and poster sessions.', key: 'Registration', cta: 'REGISTER', href: 'https://forms.gle/txqceo1xTGWPHUbp6', color: C.b, day: '31', month: 'December', year: '2026' },
         { title: 'Winter School', body: 'Project-Based Scientific Training. Anyone Can Dock! · Track A · Track B · Integrated Track. Includes mandatory participation in the 7+11 Research Pitch.', key: 'Registration', cta: 'APPLY FOR WINTER SCHOOL', href: 'https://forms.gle/txqceo1xTGWPHUbp6', color: C.c, day: '31', month: 'December', year: '2026' },
-        { title: 'Abstract Submission', body: 'Submit your research abstract for the forum program.', key: 'Abstract Submission', cta: 'SUBMIT ABSTRACT', href: 'https://forms.gle/cstJj81owSbWs6DV9', color: C.v, day: '15', month: 'January', year: '2027' },
-        { title: 'Poster Submission', body: 'Present a poster, with a 3-minute D³ Flash introduction on stage.', key: 'Poster Submission', cta: 'SUBMIT POSTER', href: 'https://forms.gle/NNfYRr1a5zFwvhPSA', color: C.m, day: '15', month: 'February', year: '2027' }
+        { title: 'Abstract Submission', body: 'Submit your research abstract for the forum program.', key: 'Abstract Submission', cta: 'SUBMIT ABSTRACT', href: 'https://forms.gle/cstJj81owSbWs6DV9', color: C.v, day: '31', month: 'December', year: '2026' },
+        { title: 'Poster Submission', body: 'Present a poster, with a 3-minute D³ Flash introduction on stage.', key: 'Poster Submission', cta: 'SUBMIT POSTER', href: 'https://forms.gle/NNfYRr1a5zFwvhPSA', color: C.m, day: '31', month: 'December', year: '2026' }
       ].map(r => { const open = !!live[r.key]; return { ...r, open, closed: !open, status: open ? 'OPEN' : 'CLOSED', statusColor: open ? '#18DDF2' : '#9EA6CC' }; }),
       statuses: [['Participation Fee','FREE']].map(([label, value]) => ({ label, value, color: '#18DDF2' }))
     };
