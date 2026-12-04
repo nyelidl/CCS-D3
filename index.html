@@ -440,21 +440,22 @@ img{max-width:100%;display:block}
       <div style="display:flex;flex-direction:column;gap:20px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)">
           <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.015em">{{ g.title }}</h3>
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--ink2)">TBA</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--ink2)">TALK TITLES TBA</span>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:16px">
           <sc-for list="{{ g.people }}" as="p" hint-placeholder-count="4">
             <article style="display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--bg);border:1px solid var(--line)">
-              <div style="position:relative;aspect-ratio:4/5;background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 12px)">
-                <span style="position:absolute;left:16px;bottom:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--ink2)">SPEAKER PHOTO</span>
+              <div style="position:relative;aspect-ratio:1/1;background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 12px)">
+                <sc-if value="{{ p.hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ p.photo }}" alt="{{ p.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%"></sc-if>
+                <sc-if value="{{ p.noPhoto }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;left:16px;bottom:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--ink2)">PHOTO COMING SOON</span></sc-if>
                 <div tabindex="0" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;background:linear-gradient(180deg,rgba(11,20,52,0),rgba(11,20,52,.92));color:#fff;opacity:0;transition:opacity .3s" style-hover="opacity:1" style-focus="opacity:1">
                   <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:#18DDF2">TALK TITLE</span>
                   <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:17px;line-height:1.2">{{ p.talk }}</span>
                 </div>
               </div>
-              <div style="display:flex;flex-direction:column;gap:4px;padding:18px">
+              <div style="display:flex;flex-direction:column;gap:4px;padding:14px">
                 <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--accent)">{{ p.role }}</span>
-                <span style="font-family:Archivo,sans-serif;font-weight:800;font-size:19px">{{ p.name }}</span>
+                <span style="font-family:Archivo,sans-serif;font-weight:800;font-size:17px;line-height:1.2">{{ p.name }}</span>
                 <span style="font-size:14px;color:var(--ink2)">{{ p.institution }} · {{ p.country }}</span>
               </div>
             </article>
@@ -770,9 +771,23 @@ class Component extends DCLogic {
       openTo: ['Students','Young researchers','External participants','Experimental scientists','Computational scientists'],
       topics: ['Data Science','AI / ML / LLM','Molecular Simulation','Molecular Dynamics','Quantum Chemistry','QM/MM','FMO','Molecular Recognition','Structural Biology','Molecular Biology','Drug Discovery','Predictive Modeling','Experiment–Computation Integration'],
       speakerGroups: [
-        { title: 'Featured Speakers', people: [1, 2].map(() => ({ role: 'FEATURED SPEAKER', name: 'To be announced', institution: 'Institution TBA', country: 'Country TBA', talk: 'Talk title TBA' })) },
-        { title: 'Research Mentors', people: [1, 2, 3, 4].map(() => ({ role: 'RESEARCH MENTOR', name: 'To be announced', institution: 'Institution TBA', country: 'Country TBA', talk: 'Talk title TBA' })) }
-      ],
+        { title: 'Featured Speakers', people: [
+          { name: 'Masanori Tachikawa', institution: 'Yokohama City University', country: 'Japan', photo: 'assets/people/tachikawa.png' },
+          { name: 'Seiji Mori', institution: 'Ibaraki University', country: 'Japan', photo: 'assets/people/mori.png' }
+        ].map(p => ({ role: 'FEATURED SPEAKER', talk: 'Talk title TBA', ...p })) },
+        { title: 'Research Mentors', people: [
+          { name: 'Bodee Nutho', institution: 'Mahidol University', country: 'Thailand', photo: 'assets/people/nutho.png' },
+          { name: 'Dmitri Fedorov', institution: 'AIST', country: 'Japan', photo: 'assets/people/fedorov.png' },
+          { name: 'Kamonpan Sanachai', institution: 'Khon Kaen University', country: 'Thailand', photo: 'assets/people/sanachai.png' },
+          { name: 'Kazutoshi Tani', institution: 'University of Tsukuba', country: 'Japan', photo: 'assets/people/tani.png' },
+          { name: 'Mulya Fadjar', institution: 'Universitas Airlangga', country: 'Indonesia', photo: 'assets/people/fadjar.png' },
+          { name: 'Nawanwat Chainuwong Pattaranggoon', institution: 'Walailak University', country: 'Thailand', photo: 'assets/people/pattaranggoon.png' },
+          { name: 'Nichakan Darai', institution: 'Walailak University', country: 'Thailand', photo: 'assets/people/darai.png' },
+          { name: 'Thanyada Rungrotmongkol', institution: 'Chulalongkorn University', country: 'Thailand', photo: 'assets/people/rungrotmongkol.png' },
+          { name: 'Tinnakorn Saelee', institution: 'Walailak University', country: 'Thailand', photo: 'assets/people/saelee.png' },
+          { name: 'Toru Matsui', institution: 'University of Tsukuba', country: 'Japan', photo: '' }
+        ].map(p => ({ role: 'RESEARCH MENTOR', talk: 'Talk title TBA', ...p })) }
+      ].map(g => ({ ...g, people: g.people.map(p => ({ ...p, hasPhoto: !!p.photo, noPhoto: !p.photo })) })),
       joiners: ['JST Sakura Science Participants','QiLS Researchers','University of Tsukuba Students','Graduate Students','Young Researchers','External Researchers','Experimental Scientists','Computational Scientists','Data / AI Researchers','Industry / Research Collaborators'].map((label, i) => ({ label, color: [C.m, C.v, C.b, C.c][i % 4] })),
       regCards: [
         { title: 'General Participant', body: 'No registration fee. Attend the forum: talks, 7+11 discussions, D³ Flash and poster sessions.', key: 'Registration', cta: 'REGISTER', href: 'https://forms.gle/txqceo1xTGWPHUbp6', color: C.b, day: '31', month: 'December', year: '2026' },
