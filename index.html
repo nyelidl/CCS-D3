@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script src="../_runtime/open-from-disk.js" data-key="25ba5c9e-ec5b-45a2-b2b0-b65ed39a6d18"></script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TTKT6BJ9"></script>
@@ -286,7 +286,7 @@ img{max-width:100%;display:block}
         <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--accent)">05 — PROGRAM</p>
         <h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(36px,5vw,72px);letter-spacing:-.035em;line-height:.95">THREE DAYS.<br>ONE CONVERSATION.</h2>
       </div>
-      <p style="margin:0;display:flex;align-items:center;gap:12px;padding:12px 18px;border:1px dashed var(--line);border-radius:12px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;color:var(--ink2)">Detailed scientific program: <strong style="color:var(--ink)">TBA</strong></p>
+      <p style="margin:0;display:flex;align-items:center;gap:12px;padding:12px 18px;border:1px dashed var(--line);border-radius:12px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;color:var(--ink2)">Detailed scientific program: <a href="#timetable" style="color:var(--ink);font-weight:600">SEE TIMETABLE ↓</a></p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px">
       <sc-for list="{{ days }}" as="d" hint-placeholder-count="3">
@@ -322,6 +322,38 @@ img{max-width:100%;display:block}
           <blockquote style="margin:auto 0 0;padding:22px 0 0 22px;border-left:3px solid #F2299B;font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(20px,1.9vw,25px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance">{{ d.question }}</blockquote>
         </article>
       </sc-for>
+    </div>
+    <div id="timetable" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:76px">
+      <div data-reveal="" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)">
+        <h3 style="margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(26px,3vw,40px);letter-spacing:-.025em;line-height:1">Detailed Program</h3>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--ink2)">22–23 JANUARY 2027</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;align-items:start">
+        <sc-for list="{{ schedule }}" as="d" hint-placeholder-count="2">
+          <article data-reveal="" style="display:flex;flex-direction:column;gap:16px;padding:clamp(24px,3vw,40px);border-radius:20px;background:var(--bg2);border:1px solid var(--line)">
+            <header style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--accent)">{{ d.day }}</span>
+              <h4 style="margin:0;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(32px,3.4vw,48px);letter-spacing:-.04em;line-height:.9">{{ d.date }}</h4>
+            </header>
+            <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+              <sc-for list="{{ d.rows }}" as="r" hint-placeholder-count="12">
+                <sc-if value="{{ r.isSession }}" hint-placeholder-val="{{ false }}">
+                  <li style="padding:20px 0 10px"><span style="display:inline-block;padding:6px 12px;border-radius:999px;background:var(--card);color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase">{{ r.prog }}</span></li>
+                </sc-if>
+                <sc-if value="{{ r.isRow }}" hint-placeholder-val="{{ true }}">
+                  <li style="display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:11px 0;border-bottom:1px solid var(--line)">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:var(--ink2);padding-top:2px;white-space:nowrap">{{ r.time }}</span>
+                    <span style="display:flex;flex-direction:column;gap:3px;min-width:0">
+                      <span style="font-size:16px;font-weight:{{ r.weight }};line-height:1.35;color:{{ r.color }}">{{ r.prog }}</span>
+                      <sc-if value="{{ r.hasSpeaker }}" hint-placeholder-val="{{ true }}"><span style="font-size:14.5px;line-height:1.4;color:var(--ink2)">{{ r.speaker }}</span></sc-if>
+                    </span>
+                  </li>
+                </sc-if>
+              </sc-for>
+            </ol>
+          </article>
+        </sc-for>
+      </div>
     </div>
   </div>
 </section>
@@ -760,6 +792,29 @@ class Component extends DCLogic {
         { day: 'DAY 02', date: 'JANUARY 23', title: 'DISCUSS & DESIGN', question: 'What should we do next — and who should we do it with?',
           blocks: [{ label: 'Morning', items: ['Featured Speaker 02', { label: '7+11 Research Pitch', sub: [{ n: '7', label: 'PITCH', color: '#F26AA2' }, { n: '11', label: 'DISCUSS', color: '#18DDF2' }] }] }, { label: 'Afternoon', items: ['Research Mentor Talks','Cross-disciplinary Discussion','Next Calculation / Next Experiment','Awards','Closing'] }] }
       ].map(d => ({ ...d, blocks: d.blocks.map(b => ({ ...b, items: b.items.map(it => typeof it === 'string' ? { label: it, hasSub: false, sub: [] } : { ...it, hasSub: true }) })) })),
+      schedule: [
+        { day: 'DAY 01', date: 'JANUARY 22', rows: [
+          ['08:30–09:00', 'Registration', '', 1], ['09:00–09:10', 'Opening Remarks', 'Yasuteru Shigeta'], ['09:10–09:40', 'Featured Talk I', 'Seiji Mori'],
+          ['RM Session 1'], ['09:40–10:00', 'RM01', 'Dmitri Fedorov'], ['10:00–10:20', 'RM02', 'Toru Matsui'], ['10:20–10:40', 'RM03', 'Hiroya Nakata'],
+          ['10:40–11:00', 'Coffee Break & Group Photo', '', 1],
+          ['RM Session 2'], ['11:00–11:20', 'RM04', 'Bodee Nutho'], ['11:20–11:40', 'RM05', 'Kamonpan Sanachai'], ['11:40–12:00', 'RM06', 'Ken Aoshima'],
+          ['12:00–13:30', 'Lunch Break', '', 1],
+          ['RM Session 3'], ['13:30–13:50', 'RM07', 'Nitchakan Darai'], ['13:50–14:10', 'RM08', 'Thanyada Rungrotmongkol'], ['14:10–14:30', 'RM09', 'Wijak Yospanya'],
+          ['RM Session 4'], ['14:30–14:50', 'RM10', 'Mulya Fadjar'], ['14:50–15:10', 'RM11', 'Nawanwat Chainuwong Pattaranggoon'], ['15:10–15:30', 'RM12', 'Tinnakorn Saelee'],
+          ['15:30–15:50', 'Coffee Break', '', 1],
+          ['7+11 Research Pitch'], ['15:50–16:08', 'Group A', 'Head: Bodee Nutho'], ['16:08–16:26', 'Group B', 'Head: Kamonpan Sanachai'], ['16:26–16:44', 'Group C', 'Head: Nitchakan Darai'], ['16:44–17:02', 'Group D', 'Head: Thanyada Rungrotmongkol'],
+          ['18:00–20:00', 'Networking Dinner', 'Tentative', 1]
+        ] },
+        { day: 'DAY 02', date: 'JANUARY 23', rows: [
+          ['09:00–09:30', 'Featured Talk II', 'Masanori Tachikawa'],
+          ['RM Session 5'], ['09:30–09:50', 'RM13', 'Kazutoshi Tani'], ['09:50–10:10', 'RM14', 'Mariia Ivonina'], ['10:10–10:30', 'RM15', 'Patcharaporn Boottanun'],
+          ['10:30–11:00', 'Coffee Break', '', 1],
+          ['RM Session 6'], ['11:00–11:20', 'RM16', 'Philippe Gantzer'], ['11:20–11:40', 'RM17', 'Apakorn Kengkanna'],
+          ['11:40–11:55', 'Certificate Ceremony', 'Sakura Science'], ['11:55–12:00', 'Closing Remarks', '']
+        ] }
+      ].map(d => ({ ...d, rows: d.rows.map(r => r.length === 1
+        ? { isSession: true, isRow: false, prog: r[0], time: '', speaker: '', hasSpeaker: false, weight: 600, color: 'var(--ink)' }
+        : { isSession: false, isRow: true, time: r[0], prog: r[1], speaker: r[2], hasSpeaker: !!r[2], weight: r[3] ? 500 : 600, color: r[3] ? 'var(--ink2)' : 'var(--ink)' }) })),
       formats: [
         { n: 'FORMAT 01', num: '25', unit: 'MIN × 2', title: 'Featured Speakers', body: 'Major scientific perspectives designed to frame important questions and stimulate discussion.', color: C.m, bg: 'var(--bg)', fg: 'var(--ink)' },
         { n: 'FORMAT 02', num: '12', unit: 'MIN', title: 'Research Mentors', body: 'Focused expert perspectives connecting scientific methods, research questions and future directions.', color: C.v, bg: 'var(--bg)', fg: 'var(--ink)' },
@@ -776,17 +831,24 @@ class Component extends DCLogic {
           { name: 'Seiji Mori', institution: 'Ibaraki University', country: 'Japan', photo: 'assets/people/mori.png' }
         ].map(p => ({ role: 'FEATURED SPEAKER', talk: 'Talk title TBA', ...p })) },
         { title: 'Research Mentors', people: [
+          { name: 'Apakorn Kengkanna', institution: 'Institute of Science Tokyo', country: 'Japan', photo: '' },
           { name: 'Bodee Nutho', institution: 'Mahidol University', country: 'Thailand', photo: 'assets/people/nutho.png' },
           { name: 'Dmitri Fedorov', institution: 'AIST', country: 'Japan', photo: 'assets/people/fedorov.png' },
+          { name: 'Hiroya Nakata', institution: 'Kyoto University', country: 'Japan', photo: '' },
           { name: 'Kamonpan Sanachai', institution: 'Khon Kaen University', country: 'Thailand', photo: 'assets/people/sanachai.png' },
           { name: 'Kazutoshi Tani', institution: 'University of Tsukuba', country: 'Japan', photo: 'assets/people/tani.png' },
+          { name: 'Ken Aoshima', institution: 'Eisai Co., Ltd.', country: 'Japan', photo: '' },
+          { name: 'Mariia Ivonina', institution: 'RIKEN', country: 'Japan', photo: '' },
           { name: 'Mulya Fadjar', institution: 'Universitas Airlangga', country: 'Indonesia', photo: 'assets/people/fadjar.png' },
           { name: 'Nawanwat Chainuwong Pattaranggoon', institution: 'Walailak University', country: 'Thailand', photo: 'assets/people/pattaranggoon.png' },
           { name: 'Nichakan Darai', institution: 'Walailak University', country: 'Thailand', photo: 'assets/people/darai.png' },
+          { name: 'Patcharaporn Boottanun', institution: 'Soka University', country: 'Japan', photo: '' },
+          { name: 'Philippe Gantzer', institution: 'Hokkaido University', country: 'Japan', photo: '' },
           { name: 'Thanyada Rungrotmongkol', institution: 'Chulalongkorn University', country: 'Thailand', photo: 'assets/people/rungrotmongkol.png' },
           { name: 'Tinnakorn Saelee', institution: 'Walailak University', country: 'Thailand', photo: 'assets/people/saelee.png' },
-          { name: 'Toru Matsui', institution: 'University of Tsukuba', country: 'Japan', photo: '' }
-        ].map(p => ({ role: 'RESEARCH MENTOR', talk: 'Talk title TBA', ...p })) }
+          { name: 'Toru Matsui', institution: 'University of Tsukuba', country: 'Japan', photo: '' },
+          { name: 'Wijak Yospanya', institution: 'Tohoku University', country: 'Japan', photo: '' }
+        ].sort((a, b) => !a.photo - !b.photo).map(p => ({ role: 'RESEARCH MENTOR', talk: 'Talk title TBA', ...p })) }
       ].map(g => ({ ...g, people: g.people.map(p => ({ ...p, hasPhoto: !!p.photo, noPhoto: !p.photo })) })),
       joiners: ['JST Sakura Science Participants','QiLS Researchers','University of Tsukuba Students','Graduate Students','Young Researchers','External Researchers','Experimental Scientists','Computational Scientists','Data / AI Researchers','Industry / Research Collaborators'].map((label, i) => ({ label, color: [C.m, C.v, C.b, C.c][i % 4] })),
       regCards: [
